@@ -360,14 +360,14 @@ private void RegisterAll50Modules()
 {
 modules.Add(new TabModule { Index = 1, Title = "01. МОНИТОРИНГ И ТЕСТЫ" });
 modules.Add(new TabModule { Index = 2, Title = "02. БАЗА ДАННЫХ SQLITE" });
-AddWmiModule(3, "03. ПРОЦЕССОР (CPU)", "Win32_Processor", new[] { "Name", "Manufacturer", "SocketDesignation", "NumberOfCores", "NumberOfLogicalProcessors", "MaxClockSpeed", "CurrentClockSpeed", "L2CacheSize", "L3CacheSize", "ProcessorId" });
-AddWmiModule(4, "04. ВИДЕОКАРТА (GPU)", "Win32_VideoController", new[] { "Name", "VideoProcessor", "AdapterRAM", "DriverVersion", "DriverDate", "CurrentHorizontalResolution", "CurrentVerticalResolution", "CurrentRefreshRate", "VideoModeDescription" });
-AddWmiModule(5, "05. МАТЕРИНСКАЯ ПЛАТА", "Win32_BaseBoard", new[] { "Manufacturer", "Product", "Version", "SerialNumber", "Status" });
-AddWmiModule(6, "06. BIOS И ПРОШИВКА", "Win32_BIOS", new[] { "Manufacturer", "Name", "SMBIOSBIOSVersion", "ReleaseDate", "SerialNumber" });
-AddWmiModule(7, "07. МОДУЛИ ОЗУ (RAM)", "Win32_PhysicalMemory", new[] { "DeviceLocator", "BankLabel", "Capacity", "Speed", "Manufacturer", "PartNumber", "SerialNumber" });
-AddWmiModule(8, "08. КОНТРОЛЛЕР ПАМЯТИ", "Win32_PhysicalMemoryArray", new[] { "MaxCapacity", "MemoryDevices", "Use" });
-AddWmiModule(9, "09. КЭШ ПРОЦЕССОРА", "Win32_CacheMemory", new[] { "Purpose", "InstalledSize", "MaxCacheSize", "Level" });
-AddWmiModule(10, "10. ФИЗИЧЕСКИЕ ДИСКИ", "Win32_DiskDrive", new[] { "Model", "InterfaceType", "MediaType", "Size", "Partitions", "SerialNumber", "FirmwareRevision" });
+AddWmiModule(3, "03. ПРОЦЕССОР (CPU)", "Win32_Processor", 20, @"root\cimv2", "Name", "Manufacturer", "SocketDesignation", "NumberOfCores", "NumberOfLogicalProcessors", "MaxClockSpeed", "CurrentClockSpeed", "L2CacheSize", "L3CacheSize", "ProcessorId");
+AddWmiModule(4, "04. ВИДЕОКАРТА (GPU)", "Win32_VideoController", 20, @"root\cimv2", "Name", "VideoProcessor", "AdapterRAM", "DriverVersion", "DriverDate", "CurrentHorizontalResolution", "CurrentVerticalResolution", "CurrentRefreshRate", "VideoModeDescription");
+AddWmiModule(5, "05. МАТЕРИНСКАЯ ПЛАТА", "Win32_BaseBoard", 20, @"root\cimv2", "Manufacturer", "Product", "Version", "SerialNumber", "Status");
+AddWmiModule(6, "06. BIOS И ПРОШИВКА", "Win32_BIOS", 20, @"root\cimv2", "Manufacturer", "Name", "SMBIOSBIOSVersion", "ReleaseDate", "SerialNumber");
+AddWmiModule(7, "07. МОДУЛИ ОЗУ (RAM)", "Win32_PhysicalMemory", 20, @"root\cimv2", "DeviceLocator", "BankLabel", "Capacity", "Speed", "Manufacturer", "PartNumber", "SerialNumber");
+AddWmiModule(8, "08. КОНТРОЛЛЕР ПАМЯТИ", "Win32_PhysicalMemoryArray", 20, @"root\cimv2", "MaxCapacity", "MemoryDevices", "Use");
+AddWmiModule(9, "09. КЭШ ПРОЦЕССОРА", "Win32_CacheMemory", 20, @"root\cimv2", "Purpose", "InstalledSize", "MaxCacheSize", "Level");
+AddWmiModule(10, "10. ФИЗИЧЕСКИЕ ДИСКИ", "Win32_DiskDrive", 20, @"root\cimv2", "Model", "InterfaceType", "MediaType", "Size", "Partitions", "SerialNumber", "FirmwareRevision");
 modules.Add(new TabModule
 {
 Index = 11,
@@ -385,14 +385,14 @@ sb.AppendLine($"   Всего: {total} ГБ | Свободно: {free} ГБ | З
 return sb.ToString();
 }
 });
-AddWmiModule(12, "12. РАЗДЕЛЫ ДИСКОВ (WMI)", "Win32_DiskPartition", new[] { "Name", "Type", "Size", "Bootable", "PrimaryPartition" });
-AddWmiModule(13, "13. ОПЕРАЦИОННАЯ СИСТЕМА", "Win32_OperatingSystem", new[] { "Caption", "Version", "BuildNumber", "OSArchitecture", "InstallDate", "LastBootUpTime", "SerialNumber", "SystemDirectory" });
-AddWmiModule(14, "14. КОМПЬЮТЕР И ДОМЕН", "Win32_ComputerSystem", new[] { "Name", "Manufacturer", "Model", "SystemType", "Domain", "Workgroup", "TotalPhysicalMemory", "UserName" });
-AddWmiModule(15, "15. УЧЁТНЫЕ ЗАПИСИ ПК", "Win32_UserAccount", new[] { "Name", "FullName", "Domain", "LocalAccount", "Disabled", "Lockout", "SID" });
-AddWmiModule(16, "16. ГРУППЫ ПОЛЬЗОВАТЕЛЕЙ", "Win32_Group", new[] { "Name", "Description", "Domain", "SID" });
-AddWmiModule(17, "17. ПРОФИЛИ НА ДИСКЕ", "Win32_UserProfile", new[] { "LocalPath", "SID", "Loaded", "Special" });
-AddWmiModule(18, "18. АКТИВНЫЕ СЕАНСЫ", "Win32_LogonSession", new[] { "LogonId", "LogonType", "StartTime", "AuthenticationPackage" });
-AddWmiModule(19, "19. АВТОЗАГРУЗКА WINDOWS", "Win32_StartupCommand", new[] { "Name", "Command", "Location", "User" });
+AddWmiModule(12, "12. РАЗДЕЛЫ ДИСКОВ (WMI)", "Win32_DiskPartition", 30, @"root\cimv2", "Name", "Type", "Size", "Bootable", "PrimaryPartition");
+AddWmiModule(13, "13. ОПЕРАЦИОННАЯ СИСТЕМА", "Win32_OperatingSystem", 10, @"root\cimv2", "Caption", "Version", "BuildNumber", "OSArchitecture", "InstallDate", "LastBootUpTime", "SerialNumber", "SystemDirectory");
+AddWmiModule(14, "14. КОМПЬЮТЕР И ДОМЕН", "Win32_ComputerSystem", 10, @"root\cimv2", "Name", "Manufacturer", "Model", "SystemType", "Domain", "Workgroup", "TotalPhysicalMemory", "UserName");
+AddWmiModule(15, "15. УЧЁТНЫЕ ЗАПИСИ ПК", "Win32_UserAccount", 30, @"root\cimv2", "Name", "FullName", "Domain", "LocalAccount", "Disabled", "Lockout", "SID");
+AddWmiModule(16, "16. ГРУППЫ ПОЛЬЗОВАТЕЛЕЙ", "Win32_Group", 40, @"root\cimv2", "Name", "Description", "Domain", "SID");
+AddWmiModule(17, "17. ПРОФИЛИ НА ДИСКЕ", "Win32_UserProfile", 30, @"root\cimv2", "LocalPath", "SID", "Loaded", "Special");
+AddWmiModule(18, "18. АКТИВНЫЕ СЕАНСЫ", "Win32_LogonSession", 30, @"root\cimv2", "LogonId", "LogonType", "StartTime", "AuthenticationPackage");
+AddWmiModule(19, "19. АВТОЗАГРУЗКА WINDOWS", "Win32_StartupCommand", 40, @"root\cimv2", "Name", "Command", "Location", "User");
 modules.Add(new TabModule
 {
 Index = 20,
@@ -478,22 +478,22 @@ sb.AppendLine($"{c.LocalEndPoint} <--> {c.RemoteEndPoint} [{c.State}]");
 return sb.ToString();
 }
 });
-AddWmiModule(26, "26. ТАБЛИЦА МАРШРУТОВ", "Win32_IP4RouteTable", new[] { "Destination", "Mask", "NextHop", "Metric1" });
-AddWmiModule(27, "27. СЕТЕВЫЕ ПРОТОКОЛЫ", "Win32_NetworkProtocol", new[] { "Name", "Description", "ConnectionlessService" });
-AddWmiModule(28, "28. ОБЩИЕ ПАПКИ (SHARES)", "Win32_Share", new[] { "Name", "Path", "Description" });
-AddWmiModule(29, "29. ЗВУКОВЫЕ УСТРОЙСТВА", "Win32_SoundDevice", new[] { "Name", "Manufacturer", "Status" });
-AddWmiModule(30, "30. МОНИТОРЫ И ЭКРАНЫ", "Win32_DesktopMonitor", new[] { "Name", "MonitorManufacturer", "ScreenWidth", "ScreenHeight" });
-AddWmiModule(31, "31. КЛАВИАТУРЫ", "Win32_Keyboard", new[] { "Name", "Description", "NumberOfFunctionKeys" });
-AddWmiModule(32, "32. МЫШИ И УКАЗАТЕЛИ", "Win32_PointingDevice", new[] { "Name", "Manufacturer", "NumberOfButtons" });
-AddWmiModule(33, "33. USB-КОНТРОЛЛЕРЫ", "Win32_USBController", new[] { "Name", "Manufacturer", "Status" });
-AddWmiModule(34, "34. USB-ХАБЫ", "Win32_USBHub", new[] { "Name", "DeviceID", "Status" });
-AddWmiModule(35, "35. PNP-УСТРОЙСТВА (ТОП-60)", "Win32_PnPEntity", new[] { "Name", "Manufacturer", "ClassGuid", "Status" }, 60);
-AddWmiModule(36, "36. СЛОТЫ РАСШИРЕНИЯ", "Win32_SystemSlot", new[] { "SlotDesignation", "CurrentUsage", "Status" });
-AddWmiModule(37, "37. ПОРТЫ ПЛАТЫ", "Win32_PortConnector", new[] { "InternalReferenceDesignator", "ExternalReferenceDesignator" });
-AddWmiModule(38, "38. БАТАРЕЯ / ПИТАНИЕ", "Win32_Battery", new[] { "Name", "EstimatedChargeRemaining", "BatteryStatus" });
-AddWmiModule(39, "39. ПЛАНЫ ЭЛЕКТРОПИТАНИЯ", "Win32_PowerPlan", new[] { "ElementName", "IsActive" }, 20, @"root\cimv2\power");
-AddWmiModule(40, "40. СИСТЕМНЫЕ СЛУЖБЫ (ТОП-60)", "Win32_Service", new[] { "Name", "DisplayName", "State", "StartMode" }, 60);
-AddWmiModule(41, "41. ДРАЙВЕРЫ ЯДРА (ТОП-60)", "Win32_SystemDriver", new[] { "Name", "DisplayName", "State", "PathName" }, 60);
+AddWmiModule(26, "26. ТАБЛИЦА МАРШРУТОВ", "Win32_IP4RouteTable", 40, @"root\cimv2", "Destination", "Mask", "NextHop", "Metric1");
+AddWmiModule(27, "27. СЕТЕВЫЕ ПРОТОКОЛЫ", "Win32_NetworkProtocol", 30, @"root\cimv2", "Name", "Description", "ConnectionlessService");
+AddWmiModule(28, "28. ОБЩИЕ ПАПКИ (SHARES)", "Win32_Share", 30, @"root\cimv2", "Name", "Path", "Description");
+AddWmiModule(29, "29. ЗВУКОВЫЕ УСТРОЙСТВА", "Win32_SoundDevice", 20, @"root\cimv2", "Name", "Manufacturer", "Status");
+AddWmiModule(30, "30. МОНИТОРЫ И ЭКРАНЫ", "Win32_DesktopMonitor", 20, @"root\cimv2", "Name", "MonitorManufacturer", "ScreenWidth", "ScreenHeight");
+AddWmiModule(31, "31. КЛАВИАТУРЫ", "Win32_Keyboard", 20, @"root\cimv2", "Name", "Description", "NumberOfFunctionKeys");
+AddWmiModule(32, "32. МЫШИ И УКАЗАТЕЛИ", "Win32_PointingDevice", 20, @"root\cimv2", "Name", "Manufacturer", "NumberOfButtons");
+AddWmiModule(33, "33. USB-КОНТРОЛЛЕРЫ", "Win32_USBController", 30, @"root\cimv2", "Name", "Manufacturer", "Status");
+AddWmiModule(34, "34. USB-ХАБЫ", "Win32_USBHub", 30, @"root\cimv2", "Name", "DeviceID", "Status");
+AddWmiModule(35, "35. PNP-УСТРОЙСТВА (ТОП-60)", "Win32_PnPEntity", 60, @"root\cimv2", "Name", "Manufacturer", "ClassGuid", "Status");
+AddWmiModule(36, "36. СЛОТЫ РАСШИРЕНИЯ", "Win32_SystemSlot", 30, @"root\cimv2", "SlotDesignation", "CurrentUsage", "Status");
+AddWmiModule(37, "37. ПОРТЫ ПЛАТЫ", "Win32_PortConnector", 40, @"root\cimv2", "InternalReferenceDesignator", "ExternalReferenceDesignator");
+AddWmiModule(38, "38. БАТАРЕЯ / ПИТАНИЕ", "Win32_Battery", 10, @"root\cimv2", "Name", "EstimatedChargeRemaining", "BatteryStatus");
+AddWmiModule(39, "39. ПЛАНЫ ЭЛЕКТРОПИТАНИЯ", "Win32_PowerPlan", 20, @"root\cimv2\power", "ElementName", "IsActive");
+AddWmiModule(40, "40. СИСТЕМНЫЕ СЛУЖБЫ (ТОП-60)", "Win32_Service", 60, @"root\cimv2", "Name", "DisplayName", "State", "StartMode");
+AddWmiModule(41, "41. ДРАЙВЕРЫ ЯДРА (ТОП-60)", "Win32_SystemDriver", 60, @"root\cimv2", "Name", "DisplayName", "State", "PathName");
 modules.Add(new TabModule
 {
 Index = 42,
@@ -530,12 +530,12 @@ catch { }
 return sb.ToString();
 }
 });
-AddWmiModule(44, "44. КОДЕКИ АУДИО/ВИДЕО", "Win32_CodecFile", new[] { "Name", "Description", "Version" }, 40);
-AddWmiModule(45, "45. ФАЙЛ ПОДКАЧКИ (PAGEFILE)", "Win32_PageFileUsage", new[] { "Name", "AllocatedBaseSize", "CurrentUsage", "PeakUsage" });
-AddWmiModule(46, "46. ОБНОВЛЕНИЯ WINDOWS (KB)", "Win32_QuickFixEngineering", new[] { "HotFixID", "Description", "InstalledOn" }, 50);
-AddWmiModule(47, "47. ЧАСОВОЙ ПОЯС", "Win32_TimeZone", new[] { "Caption", "StandardName", "Bias" });
-AddWmiModule(48, "48. ПРИНТЕРЫ", "Win32_Printer", new[] { "Name", "DriverName", "PortName", "Default" });
-AddWmiModule(49, "49. КОРПУС СИСТЕМНОГО БЛОКА", "Win32_SystemEnclosure", new[] { "Manufacturer", "ChassisTypes", "SerialNumber" });
+AddWmiModule(44, "44. КОДЕКИ АУДИО/ВИДЕО", "Win32_CodecFile", 40, @"root\cimv2", "Name", "Description", "Version");
+AddWmiModule(45, "45. ФАЙЛ ПОДКАЧКИ (PAGEFILE)", "Win32_PageFileUsage", 10, @"root\cimv2", "Name", "AllocatedBaseSize", "CurrentUsage", "PeakUsage");
+AddWmiModule(46, "46. ОБНОВЛЕНИЯ WINDOWS (KB)", "Win32_QuickFixEngineering", 50, @"root\cimv2", "HotFixID", "Description", "InstalledOn");
+AddWmiModule(47, "47. ЧАСОВОЙ ПОЯС", "Win32_TimeZone", 10, @"root\cimv2", "Caption", "StandardName", "Bias");
+AddWmiModule(48, "48. ПРИНТЕРЫ", "Win32_Printer", 20, @"root\cimv2", "Name", "DriverName", "PortName", "Default");
+AddWmiModule(49, "49. КОРПУС СИСТЕМНОГО БЛОКА", "Win32_SystemEnclosure", 10, @"root\cimv2", "Manufacturer", "ChassisTypes", "SerialNumber");
 modules.Add(new TabModule
 {
 Index = 50,
@@ -553,7 +553,7 @@ return sb.ToString();
 }
 });
 }
-private void AddWmiModule(int idx, string title, string wmiClass, string[] props, int limit = 30, string scope = @"root\cimv2")
+private void AddWmiModule(int idx, string title, string wmiClass, int limit, string scope, params string[] props)
 {
 modules.Add(new TabModule
 {
@@ -715,7 +715,7 @@ lblBenchResult.Text = "ТЕСТ ДИСКА (256 МБ)...";
 var (wSpeed, rSpeed) = await Task.Run(() =>
 {
 string tmp = Path.Combine(Path.GetTempPath(), $"bench_{Guid.NewGuid()}.tmp");
-byte[] buf = new byte[1024 * 1024];
+var buf = new byte[1048576];
 new Random().NextBytes(buf);
 try
 {
@@ -754,6 +754,7 @@ if (w > 0)
 {
 using var brush = new SolidBrush(Color.White);
 e.Graphics.FillRectangle(brush, 2, 2, w, Height - 4);
+}
 }
 }
 }
