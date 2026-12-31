@@ -576,9 +576,15 @@ try
 {
 var val = obj[p];
 if (val is Array arr)
-sb.AppendLine($"  {p}: {string.Join(", ", arr.Cast())}");
+{
+var items = new List();
+foreach (var item in arr) items.Add(item?.ToString() ?? "");
+sb.AppendLine($"  {p}: {string.Join(", ", items)}");
+}
 else if (val != null)
+{
 sb.AppendLine($"  {p}: {val.ToString()?.Trim()}");
+}
 }
 catch { }
 }
@@ -715,7 +721,7 @@ lblBenchResult.Text = "ТЕСТ ДИСКА (256 МБ)...";
 var (wSpeed, rSpeed) = await Task.Run(() =>
 {
 string tmp = Path.Combine(Path.GetTempPath(), $"bench_{Guid.NewGuid()}.tmp");
-var buf = new byte[1048576];
+var buf = (byte[])Array.CreateInstance(typeof(byte), 1048576);
 new Random().NextBytes(buf);
 try
 {
