@@ -6,7 +6,6 @@ using System.IO;
 using System.Linq;
 using System.Management;
 using System.Net.NetworkInformation;
-using System.Net.Sockets;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
@@ -46,7 +45,6 @@ namespace PCMonitor
         private TextBox txtDbOutput = null!;
         private Label lblActiveHeader = null!;
 
-        // Элементы мониторинга и тестов
         private Label lblCpuLoad = null!, lblRamLoad = null!, lblTemp = null!, lblUptime = null!, lblBenchResult = null!;
         private MonoBar pbCpu = null!, pbRam = null!;
         private Button btnSingleCore = null!, btnMultiCore = null!, btnDiskBench = null!;
@@ -76,7 +74,6 @@ namespace PCMonitor
             lstTabs.SelectedIndex = 0;
         }
 
-        // ==================== БАЗА ДАННЫХ SQLITE ====================
         private void InitDatabase()
         {
             using var conn = new SqliteConnection($"Data Source={dbPath}");
@@ -181,7 +178,6 @@ namespace PCMonitor
             txtDbOutput.Text = sb.ToString();
         }
 
-        // ==================== ИНТЕРФЕЙС (50 ВКЛАДОК) ====================
         private void BuildMainLayout()
         {
             var header = new Label
@@ -196,7 +192,6 @@ namespace PCMonitor
             };
             Controls.Add(header);
 
-            // Левая панель со списком 50 вкладок
             txtSearch = new TextBox
             {
                 Location = new Point(12, 50),
@@ -224,7 +219,6 @@ namespace PCMonitor
 
             foreach (var m in modules) lstTabs.Items.Add(m.Title);
 
-            // Правая панель контента
             lblActiveHeader = new Label
             {
                 Text = "01. МОНИТОРИНГ И ТЕСТЫ",
@@ -246,7 +240,6 @@ namespace PCMonitor
             };
             Controls.Add(pnlContentHost);
 
-            // Текстовый вывод для вкладок 03-50
             txtModuleOutput = new TextBox
             {
                 Multiline = true,
@@ -254,18 +247,20 @@ namespace PCMonitor
                 ScrollBars = ScrollBars.Both,
                 WordWrap = false,
                 Dock = DockStyle.Fill,
+                BackColor = Color.Black,
+                ForeColor = Color.White,
+                BorderStyle = BorderStyle.None,
+                Font = new Font("Consolas", 9.5f)
+            };
+            pnlContentHost.Controls.Add(txtModuleOutput);
+
+            BuildBenchPanel();
+            BuildDbPanel();
+        }
+
+        private void BuildBenchPanel()
+        {
 Используйте код с осторожностью.
-BackColor = Color.Black,
-ForeColor = Color.White,
-BorderStyle = BorderStyle.None,
-Font = new Font("Consolas", 9.5f)
-};
-pnlContentHost.Controls.Add(txtModuleOutput);
-BuildBenchPanel();
-BuildDbPanel();
-}
-private void BuildBenchPanel()
-{
 pnlBenchView = new Panel { Dock = DockStyle.Fill, BackColor = Color.Black };
 pnlContentHost.Controls.Add(pnlBenchView);
 lblCpuLoad = CreateLabel("[ ЗАГРУЗКА CPU: 0% ]", 15, 15, pnlBenchView);
@@ -361,12 +356,10 @@ mod.CachedContent = mod.DataLoader();
 txtModuleOutput.Text = mod.CachedContent ?? "Нет данных";
 }
 }
-// ==================== РЕГИСТРАЦИЯ ВСЕХ 50 ВКЛАДОК ====================
 private void RegisterAll50Modules()
 {
 modules.Add(new TabModule { Index = 1, Title = "01. МОНИТОРИНГ И ТЕСТЫ" });
 modules.Add(new TabModule { Index = 2, Title = "02. БАЗА ДАННЫХ SQLITE" });
-// 03 - 50: Полная диагностика через WMI и .NET API
 AddWmiModule(3, "03. ПРОЦЕССОР (CPU)", "Win32_Processor", new[] { "Name", "Manufacturer", "SocketDesignation", "NumberOfCores", "NumberOfLogicalProcessors", "MaxClockSpeed", "CurrentClockSpeed", "L2CacheSize", "L3CacheSize", "ProcessorId" });
 AddWmiModule(4, "04. ВИДЕОКАРТА (GPU)", "Win32_VideoController", new[] { "Name", "VideoProcessor", "AdapterRAM", "DriverVersion", "DriverDate", "CurrentHorizontalResolution", "CurrentVerticalResolution", "CurrentRefreshRate", "VideoModeDescription" });
 AddWmiModule(5, "05. МАТЕРИНСКАЯ ПЛАТА", "Win32_BaseBoard", new[] { "Manufacturer", "Product", "Version", "SerialNumber", "Status" });
@@ -601,7 +594,6 @@ return sb.ToString();
 }
 });
 }
-// ==================== МОНИТОРИНГ И ТЕСТЫ ====================
 private Label CreateLabel(string text, int x, int y, Control parent)
 {
 var lbl = new Label { Text = text, Location = new Point(x, y), Size = new Size(575, 22), ForeColor = Color.White };
@@ -762,7 +754,6 @@ if (w > 0)
 {
 using var brush = new SolidBrush(Color.White);
 e.Graphics.FillRectangle(brush, 2, 2, w, Height - 4);
-}
 }
 }
 }
