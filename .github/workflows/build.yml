@@ -1,0 +1,28 @@
+name: Build C# Windows EXE
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Скачиваем код
+        uses: actions/checkout@v4
+
+      - name: Устанавливаем .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Собираем автономный EXE
+        run: dotnet publish PCMonitor.csproj -c Release -r win-x64 -o ./publish
+
+      - name: Загружаем готовый EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: PCMonitor_50Tabs_SQLite_x64
+          path: ./publish/PCMonitor.exe
