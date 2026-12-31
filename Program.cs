@@ -35,7 +35,7 @@ namespace PCMonitor
     public class MainForm : Form
     {
         private readonly string dbPath = Path.Combine(AppContext.BaseDirectory, "system_diag.db");
-        private readonly List<TabModule> modules = new();
+        private readonly List<TabModule> modules = new List<TabModule>();
         private ListBox lstTabs = null!;
         private TextBox txtSearch = null!;
         private Panel pnlContentHost = null!;
@@ -45,9 +45,16 @@ namespace PCMonitor
         private TextBox txtDbOutput = null!;
         private Label lblActiveHeader = null!;
 
-        private Label lblCpuLoad = null!, lblRamLoad = null!, lblTemp = null!, lblUptime = null!, lblBenchResult = null!;
-        private MonoBar pbCpu = null!, pbRam = null!;
-        private Button btnSingleCore = null!, btnMultiCore = null!, btnDiskBench = null!;
+        private Label lblCpuLoad = null!;
+        private Label lblRamLoad = null!;
+        private Label lblTemp = null!;
+        private Label lblUptime = null!;
+        private Label lblBenchResult = null!;
+        private MonoBar pbCpu = null!;
+        private MonoBar pbRam = null!;
+        private Button btnSingleCore = null!;
+        private Button btnMultiCore = null!;
+        private Button btnDiskBench = null!;
         private System.Windows.Forms.Timer updateTimer = null!;
         private PerformanceCounter? cpuCounter;
 
@@ -67,7 +74,8 @@ namespace PCMonitor
             BuildMainLayout();
             InitCounters();
 
-            updateTimer = new System.Windows.Forms.Timer { Interval = 1000 };
+            updateTimer = new System.Windows.Forms.Timer();
+            updateTimer.Interval = 1000;
             updateTimer.Tick += (s, e) => UpdateMetrics();
             updateTimer.Start();
 
@@ -180,94 +188,86 @@ namespace PCMonitor
 
         private void BuildMainLayout()
         {
-            var header = new Label
-            {
-                Text = "  ■ SYSTEM DIAGNOSTIC TERMINAL // 50 MODULES + SQLITE DATABASE",
-                Location = new Point(12, 10),
-                Size = new Size(880, 32),
-                BackColor = Color.White,
-                ForeColor = Color.Black,
-                Font = new Font("Consolas", 10.5f, FontStyle.Bold),
-                TextAlign = ContentAlignment.MiddleLeft
-            };
+            var header = new Label();
+            header.Text = "  ■ SYSTEM DIAGNOSTIC TERMINAL // 50 MODULES + SQLITE DATABASE";
+            header.Location = new Point(12, 10);
+            header.Size = new Size(880, 32);
+            header.BackColor = Color.White;
+            header.ForeColor = Color.Black;
+            header.Font = new Font("Consolas", 10.5f, FontStyle.Bold);
+            header.TextAlign = ContentAlignment.MiddleLeft;
             Controls.Add(header);
 
-            txtSearch = new TextBox
-            {
-                Location = new Point(12, 50),
-                Size = new Size(260, 24),
-                BackColor = Color.Black,
-                ForeColor = Color.White,
-                BorderStyle = BorderStyle.FixedSingle,
-                PlaceholderText = "Поиск среди 50 вкладок..."
-            };
+            txtSearch = new TextBox();
+            txtSearch.Location = new Point(12, 50);
+            txtSearch.Size = new Size(260, 24);
+            txtSearch.BackColor = Color.Black;
+            txtSearch.ForeColor = Color.White;
+            txtSearch.BorderStyle = BorderStyle.FixedSingle;
+            txtSearch.PlaceholderText = "Поиск среди 50 вкладок...";
             txtSearch.TextChanged += (s, e) => FilterModules(txtSearch.Text);
             Controls.Add(txtSearch);
 
-            lstTabs = new ListBox
-            {
-                Location = new Point(12, 80),
-                Size = new Size(260, 525),
-                BackColor = Color.Black,
-                ForeColor = Color.White,
-                BorderStyle = BorderStyle.FixedSingle,
-                Font = new Font("Consolas", 9f),
-                IntegralHeight = false
-            };
+            lstTabs = new ListBox();
+            lstTabs.Location = new Point(12, 80);
+            lstTabs.Size = new Size(260, 525);
+            lstTabs.BackColor = Color.Black;
+            lstTabs.ForeColor = Color.White;
+            lstTabs.BorderStyle = BorderStyle.FixedSingle;
+            lstTabs.Font = new Font("Consolas", 9f);
+            lstTabs.IntegralHeight = false;
             lstTabs.SelectedIndexChanged += LstTabs_SelectedIndexChanged;
             Controls.Add(lstTabs);
 
             foreach (var m in modules) lstTabs.Items.Add(m.Title);
 
-            lblActiveHeader = new Label
-            {
-                Text = "01. МОНИТОРИНГ И ТЕСТЫ",
-                Location = new Point(282, 50),
-                Size = new Size(610, 24),
-                BackColor = Color.Black,
-                ForeColor = Color.White,
-                BorderStyle = BorderStyle.FixedSingle,
-                Font = new Font("Consolas", 9.5f, FontStyle.Bold),
-                TextAlign = ContentAlignment.MiddleLeft
-            };
+            lblActiveHeader = new Label();
+            lblActiveHeader.Text = "01. МОНИТОРИНГ И ТЕСТЫ";
+            lblActiveHeader.Location = new Point(282, 50);
+            lblActiveHeader.Size = new Size(610, 24);
+            lblActiveHeader.BackColor = Color.Black;
+            lblActiveHeader.ForeColor = Color.White;
+            lblActiveHeader.BorderStyle = BorderStyle.FixedSingle;
+            lblActiveHeader.Font = new Font("Consolas", 9.5f, FontStyle.Bold);
+            lblActiveHeader.TextAlign = ContentAlignment.MiddleLeft;
             Controls.Add(lblActiveHeader);
 
-            pnlContentHost = new Panel
-            {
-                Location = new Point(282, 80),
-                Size = new Size(610, 525),
-                BorderStyle = BorderStyle.FixedSingle
-            };
+            pnlContentHost = new Panel();
+            pnlContentHost.Location = new Point(282, 80);
+            pnlContentHost.Size = new Size(610, 525);
+            pnlContentHost.BorderStyle = BorderStyle.FixedSingle;
             Controls.Add(pnlContentHost);
 
-            txtModuleOutput = new TextBox
-            {
-                Multiline = true,
-                ReadOnly = true,
-                ScrollBars = ScrollBars.Both,
-                WordWrap = false,
-                Dock = DockStyle.Fill,
-                BackColor = Color.Black,
-                ForeColor = Color.White,
-                BorderStyle = BorderStyle.None,
-                Font = new Font("Consolas", 9.5f)
-            };
-            pnlContentHost.Controls.Add(txtModuleOutput);
-
-            BuildBenchPanel();
-            BuildDbPanel();
-        }
-
-        private void BuildBenchPanel()
-        {
+            txtModuleOutput = new TextBox();
+            txtModuleOutput.Multiline = true;
+            txtModuleOutput.ReadOnly = true;
+            txtModuleOutput.ScrollBars = ScrollBars.Both;
+            txtModuleOutput.WordWrap = false;
+            txtModuleOutput.Dock = DockStyle.Fill;
 Используйте код с осторожностью.
-pnlBenchView = new Panel { Dock = DockStyle.Fill, BackColor = Color.Black };
+txtModuleOutput.BackColor = Color.Black;
+txtModuleOutput.ForeColor = Color.White;
+txtModuleOutput.BorderStyle = BorderStyle.None;
+txtModuleOutput.Font = new Font("Consolas", 9.5f);
+pnlContentHost.Controls.Add(txtModuleOutput);
+BuildBenchPanel();
+BuildDbPanel();
+}
+private void BuildBenchPanel()
+{
+pnlBenchView = new Panel();
+pnlBenchView.Dock = DockStyle.Fill;
+pnlBenchView.BackColor = Color.Black;
 pnlContentHost.Controls.Add(pnlBenchView);
 lblCpuLoad = CreateLabel("[ ЗАГРУЗКА CPU: 0% ]", 15, 15, pnlBenchView);
-pbCpu = new MonoBar { Location = new Point(15, 40), Size = new Size(575, 24) };
+pbCpu = new MonoBar();
+pbCpu.Location = new Point(15, 40);
+pbCpu.Size = new Size(575, 24);
 pnlBenchView.Controls.Add(pbCpu);
 lblRamLoad = CreateLabel("[ ЗАГРУЗКА ОЗУ: 0% ]", 15, 78, pnlBenchView);
-pbRam = new MonoBar { Location = new Point(15, 103), Size = new Size(575, 24) };
+pbRam = new MonoBar();
+pbRam.Location = new Point(15, 103);
+pbRam.Size = new Size(575, 24);
 pnlBenchView.Controls.Add(pbRam);
 lblTemp = CreateLabel("■ ТЕМПЕРАТУРА: проверка датчиков...", 15, 142, pnlBenchView);
 lblUptime = CreateLabel("■ ВРЕМЯ РАБОТЫ ПК: расчёт...", 15, 170, pnlBenchView);
@@ -280,20 +280,21 @@ pnlBenchView.Controls.Add(btnMultiCore);
 btnDiskBench = CreateMonoButton("▶ ТЕСТ СКОРОСТИ ДИСКА (ЗАПИСЬ / ЧТЕНИЕ 256 МБ)", 15, 268, 575, 40);
 btnDiskBench.Click += async (s, e) => await RunDiskBenchAsync();
 pnlBenchView.Controls.Add(btnDiskBench);
-lblBenchResult = new Label
-{
-Text = "РЕЗУЛЬТАТ: выберите тест (все результаты пишутся в SQLite)",
-Location = new Point(15, 325),
-Size = new Size(575, 80),
-BorderStyle = BorderStyle.FixedSingle,
-TextAlign = ContentAlignment.MiddleCenter,
-Font = new Font("Consolas", 10f, FontStyle.Bold)
-};
+lblBenchResult = new Label();
+lblBenchResult.Text = "РЕЗУЛЬТАТ: выберите тест (все результаты пишутся в SQLite)";
+lblBenchResult.Location = new Point(15, 325);
+lblBenchResult.Size = new Size(575, 80);
+lblBenchResult.BorderStyle = BorderStyle.FixedSingle;
+lblBenchResult.TextAlign = ContentAlignment.MiddleCenter;
+lblBenchResult.Font = new Font("Consolas", 10f, FontStyle.Bold);
 pnlBenchView.Controls.Add(lblBenchResult);
 }
 private void BuildDbPanel()
 {
-pnlDbView = new Panel { Dock = DockStyle.Fill, BackColor = Color.Black, Visible = false };
+pnlDbView = new Panel();
+pnlDbView.Dock = DockStyle.Fill;
+pnlDbView.BackColor = Color.Black;
+pnlDbView.Visible = false;
 pnlContentHost.Controls.Add(pnlDbView);
 var btnSnap = CreateMonoButton("💾 ЗАПИСАТЬ СНИМОК ПК В SQLITE", 10, 10, 285, 34);
 btnSnap.Click += (s, e) => SaveSnapshotToDb();
@@ -309,18 +310,16 @@ cmd.ExecuteNonQuery();
 RefreshDbView();
 };
 pnlDbView.Controls.Add(btnClear);
-txtDbOutput = new TextBox
-{
-Multiline = true,
-ReadOnly = true,
-ScrollBars = ScrollBars.Vertical,
-Location = new Point(10, 54),
-Size = new Size(585, 458),
-BackColor = Color.Black,
-ForeColor = Color.White,
-BorderStyle = BorderStyle.FixedSingle,
-Font = new Font("Consolas", 9f)
-};
+txtDbOutput = new TextBox();
+txtDbOutput.Multiline = true;
+txtDbOutput.ReadOnly = true;
+txtDbOutput.ScrollBars = ScrollBars.Vertical;
+txtDbOutput.Location = new Point(10, 54);
+txtDbOutput.Size = new Size(585, 458);
+txtDbOutput.BackColor = Color.Black;
+txtDbOutput.ForeColor = Color.White;
+txtDbOutput.BorderStyle = BorderStyle.FixedSingle;
+txtDbOutput.Font = new Font("Consolas", 9f);
 pnlDbView.Controls.Add(txtDbOutput);
 }
 private void FilterModules(string query)
@@ -358,21 +357,23 @@ txtModuleOutput.Text = mod.CachedContent ?? "Нет данных";
 }
 private void RegisterAll50Modules()
 {
-modules.Add(new TabModule { Index = 1, Title = "01. МОНИТОРИНГ И ТЕСТЫ" });
-modules.Add(new TabModule { Index = 2, Title = "02. БАЗА ДАННЫХ SQLITE" });
-AddWmiModule(3, "03. ПРОЦЕССОР (CPU)", "Win32_Processor", 20, @"root\cimv2", "Name", "Manufacturer", "SocketDesignation", "NumberOfCores", "NumberOfLogicalProcessors", "MaxClockSpeed", "CurrentClockSpeed", "L2CacheSize", "L3CacheSize", "ProcessorId");
-AddWmiModule(4, "04. ВИДЕОКАРТА (GPU)", "Win32_VideoController", 20, @"root\cimv2", "Name", "VideoProcessor", "AdapterRAM", "DriverVersion", "DriverDate", "CurrentHorizontalResolution", "CurrentVerticalResolution", "CurrentRefreshRate", "VideoModeDescription");
-AddWmiModule(5, "05. МАТЕРИНСКАЯ ПЛАТА", "Win32_BaseBoard", 20, @"root\cimv2", "Manufacturer", "Product", "Version", "SerialNumber", "Status");
-AddWmiModule(6, "06. BIOS И ПРОШИВКА", "Win32_BIOS", 20, @"root\cimv2", "Manufacturer", "Name", "SMBIOSBIOSVersion", "ReleaseDate", "SerialNumber");
-AddWmiModule(7, "07. МОДУЛИ ОЗУ (RAM)", "Win32_PhysicalMemory", 20, @"root\cimv2", "DeviceLocator", "BankLabel", "Capacity", "Speed", "Manufacturer", "PartNumber", "SerialNumber");
-AddWmiModule(8, "08. КОНТРОЛЛЕР ПАМЯТИ", "Win32_PhysicalMemoryArray", 20, @"root\cimv2", "MaxCapacity", "MemoryDevices", "Use");
-AddWmiModule(9, "09. КЭШ ПРОЦЕССОРА", "Win32_CacheMemory", 20, @"root\cimv2", "Purpose", "InstalledSize", "MaxCacheSize", "Level");
-AddWmiModule(10, "10. ФИЗИЧЕСКИЕ ДИСКИ", "Win32_DiskDrive", 20, @"root\cimv2", "Model", "InterfaceType", "MediaType", "Size", "Partitions", "SerialNumber", "FirmwareRevision");
-modules.Add(new TabModule
-{
-Index = 11,
-Title = "11. ЛОГИЧЕСКИЕ РАЗДЕЛЫ",
-DataLoader = () =>
+var m1 = new TabModule();
+m1.Index = 1;
+m1.Title = "01. МОНИТОРИНГ И ТЕСТЫ";
+modules.Add(m1);
+var m2 = new TabModule();
+m2.Index = 2;
+m2.Title = "02. БАЗА ДАННЫХ SQLITE";
+modules.Add(m2);
+AddWmiModule(3, "03. ПРОЦЕССОР (CPU)", "Win32_Processor", 20, @"root\cimv2", "Name,Manufacturer,SocketDesignation,NumberOfCores,NumberOfLogicalProcessors,MaxClockSpeed,CurrentClockSpeed,L2CacheSize,L3CacheSize,ProcessorId");
+AddWmiModule(4, "04. ВИДЕОКАРТА (GPU)", "Win32_VideoController", 20, @"root\cimv2", "Name,VideoProcessor,AdapterRAM,DriverVersion,DriverDate,CurrentHorizontalResolution,CurrentVerticalResolution,CurrentRefreshRate,VideoModeDescription");
+AddWmiModule(5, "05. МАТЕРИНСКАЯ ПЛАТА", "Win32_BaseBoard", 20, @"root\cimv2", "Manufacturer,Product,Version,SerialNumber,Status");
+AddWmiModule(6, "06. BIOS И ПРОШИВКА", "Win32_BIOS", 20, @"root\cimv2", "Manufacturer,Name,SMBIOSBIOSVersion,ReleaseDate,SerialNumber");
+AddWmiModule(7, "07. МОДУЛИ ОЗУ (RAM)", "Win32_PhysicalMemory", 20, @"root\cimv2", "DeviceLocator,BankLabel,Capacity,Speed,Manufacturer,PartNumber,SerialNumber");
+AddWmiModule(8, "08. КОНТРОЛЛЕР ПАМЯТИ", "Win32_PhysicalMemoryArray", 20, @"root\cimv2", "MaxCapacity,MemoryDevices,Use");
+AddWmiModule(9, "09. КЭШ ПРОЦЕССОРА", "Win32_CacheMemory", 20, @"root\cimv2", "Purpose,InstalledSize,MaxCacheSize,Level");
+AddWmiModule(10, "10. ФИЗИЧЕСКИЕ ДИСКИ", "Win32_DiskDrive", 20, @"root\cimv2", "Model,InterfaceType,MediaType,Size,Partitions,SerialNumber,FirmwareRevision");
+AddCustomModule(11, "11. ЛОГИЧЕСКИЕ РАЗДЕЛЫ", () =>
 {
 var sb = new StringBuilder();
 foreach (var d in DriveInfo.GetDrives().Where(x => x.IsReady))
@@ -383,33 +384,23 @@ sb.AppendLine($"Диск {d.Name} [{d.VolumeLabel}] | ФС: {d.DriveFormat} | Т
 sb.AppendLine($"   Всего: {total} ГБ | Свободно: {free} ГБ | Занято: {Math.Round(total - free, 2)} ГБ\n");
 }
 return sb.ToString();
-}
 });
-AddWmiModule(12, "12. РАЗДЕЛЫ ДИСКОВ (WMI)", "Win32_DiskPartition", 30, @"root\cimv2", "Name", "Type", "Size", "Bootable", "PrimaryPartition");
-AddWmiModule(13, "13. ОПЕРАЦИОННАЯ СИСТЕМА", "Win32_OperatingSystem", 10, @"root\cimv2", "Caption", "Version", "BuildNumber", "OSArchitecture", "InstallDate", "LastBootUpTime", "SerialNumber", "SystemDirectory");
-AddWmiModule(14, "14. КОМПЬЮТЕР И ДОМЕН", "Win32_ComputerSystem", 10, @"root\cimv2", "Name", "Manufacturer", "Model", "SystemType", "Domain", "Workgroup", "TotalPhysicalMemory", "UserName");
-AddWmiModule(15, "15. УЧЁТНЫЕ ЗАПИСИ ПК", "Win32_UserAccount", 30, @"root\cimv2", "Name", "FullName", "Domain", "LocalAccount", "Disabled", "Lockout", "SID");
-AddWmiModule(16, "16. ГРУППЫ ПОЛЬЗОВАТЕЛЕЙ", "Win32_Group", 40, @"root\cimv2", "Name", "Description", "Domain", "SID");
-AddWmiModule(17, "17. ПРОФИЛИ НА ДИСКЕ", "Win32_UserProfile", 30, @"root\cimv2", "LocalPath", "SID", "Loaded", "Special");
-AddWmiModule(18, "18. АКТИВНЫЕ СЕАНСЫ", "Win32_LogonSession", 30, @"root\cimv2", "LogonId", "LogonType", "StartTime", "AuthenticationPackage");
-AddWmiModule(19, "19. АВТОЗАГРУЗКА WINDOWS", "Win32_StartupCommand", 40, @"root\cimv2", "Name", "Command", "Location", "User");
-modules.Add(new TabModule
-{
-Index = 20,
-Title = "20. ПЕРЕМЕННЫЕ СРЕДЫ",
-DataLoader = () =>
+AddWmiModule(12, "12. РАЗДЕЛЫ ДИСКОВ (WMI)", "Win32_DiskPartition", 30, @"root\cimv2", "Name,Type,Size,Bootable,PrimaryPartition");
+AddWmiModule(13, "13. ОПЕРАЦИОННАЯ СИСТЕМА", "Win32_OperatingSystem", 10, @"root\cimv2", "Caption,Version,BuildNumber,OSArchitecture,InstallDate,LastBootUpTime,SerialNumber,SystemDirectory");
+AddWmiModule(14, "14. КОМПЬЮТЕР И ДОМЕН", "Win32_ComputerSystem", 10, @"root\cimv2", "Name,Manufacturer,Model,SystemType,Domain,Workgroup,TotalPhysicalMemory,UserName");
+AddWmiModule(15, "15. УЧЁТНЫЕ ЗАПИСИ ПК", "Win32_UserAccount", 30, @"root\cimv2", "Name,FullName,Domain,LocalAccount,Disabled,Lockout,SID");
+AddWmiModule(16, "16. ГРУППЫ ПОЛЬЗОВАТЕЛЕЙ", "Win32_Group", 40, @"root\cimv2", "Name,Description,Domain,SID");
+AddWmiModule(17, "17. ПРОФИЛИ НА ДИСКЕ", "Win32_UserProfile", 30, @"root\cimv2", "LocalPath,SID,Loaded,Special");
+AddWmiModule(18, "18. АКТИВНЫЕ СЕАНСЫ", "Win32_LogonSession", 30, @"root\cimv2", "LogonId,LogonType,StartTime,AuthenticationPackage");
+AddWmiModule(19, "19. АВТОЗАГРУЗКА WINDOWS", "Win32_StartupCommand", 40, @"root\cimv2", "Name,Command,Location,User");
+AddCustomModule(20, "20. ПЕРЕМЕННЫЕ СРЕДЫ", () =>
 {
 var sb = new StringBuilder();
 foreach (System.Collections.DictionaryEntry env in Environment.GetEnvironmentVariables())
 sb.AppendLine($"{env.Key} = {env.Value}");
 return sb.ToString();
-}
 });
-modules.Add(new TabModule
-{
-Index = 21,
-Title = "21. СЕТЕВЫЕ АДАПТЕРЫ",
-DataLoader = () =>
+AddCustomModule(21, "21. СЕТЕВЫЕ АДАПТЕРЫ", () =>
 {
 var sb = new StringBuilder();
 foreach (var ni in NetworkInterface.GetAllNetworkInterfaces())
@@ -418,13 +409,8 @@ sb.AppendLine($"■ {ni.Name} ({ni.Description})");
 sb.AppendLine($"  Статус: {ni.OperationalStatus} | Тип: {ni.NetworkInterfaceType} | MAC: {ni.GetPhysicalAddress()} | Скорость: {ni.Speed / 1_000_000} Мбит/с\n");
 }
 return sb.ToString();
-}
 });
-modules.Add(new TabModule
-{
-Index = 22,
-Title = "22. IP-АДРЕСА И ШЛЮЗЫ",
-DataLoader = () =>
+AddCustomModule(22, "22. IP-АДРЕСА И ШЛЮЗЫ", () =>
 {
 var sb = new StringBuilder();
 foreach (var ni in NetworkInterface.GetAllNetworkInterfaces().Where(n => n.OperationalStatus == OperationalStatus.Up))
@@ -437,68 +423,48 @@ foreach (var dns in props.DnsAddresses) sb.AppendLine($"  DNS: {dns}");
 sb.AppendLine();
 }
 return sb.ToString();
-}
 });
-modules.Add(new TabModule
-{
-Index = 23,
-Title = "23. АКТИВНЫЕ TCP-ПОРТЫ",
-DataLoader = () =>
+AddCustomModule(23, "23. АКТИВНЫЕ TCP-ПОРТЫ", () =>
 {
 var sb = new StringBuilder();
 var props = IPGlobalProperties.GetIPGlobalProperties();
 foreach (var ep in props.GetActiveTcpListeners().Take(100))
 sb.AppendLine($"TCP LISTENING -> {ep.Address}:{ep.Port}");
 return sb.ToString();
-}
 });
-modules.Add(new TabModule
-{
-Index = 24,
-Title = "24. АКТИВНЫЕ UDP-ПОРТЫ",
-DataLoader = () =>
+AddCustomModule(24, "24. АКТИВНЫЕ UDP-ПОРТЫ", () =>
 {
 var sb = new StringBuilder();
 var props = IPGlobalProperties.GetIPGlobalProperties();
 foreach (var ep in props.GetActiveUdpListeners().Take(100))
 sb.AppendLine($"UDP LISTENING -> {ep.Address}:{ep.Port}");
 return sb.ToString();
-}
 });
-modules.Add(new TabModule
-{
-Index = 25,
-Title = "25. TCP-СОЕДИНЕНИЯ",
-DataLoader = () =>
+AddCustomModule(25, "25. TCP-СОЕДИНЕНИЯ", () =>
 {
 var sb = new StringBuilder();
 var props = IPGlobalProperties.GetIPGlobalProperties();
 foreach (var c in props.GetActiveTcpConnections().Take(100))
 sb.AppendLine($"{c.LocalEndPoint} <--> {c.RemoteEndPoint} [{c.State}]");
 return sb.ToString();
-}
 });
-AddWmiModule(26, "26. ТАБЛИЦА МАРШРУТОВ", "Win32_IP4RouteTable", 40, @"root\cimv2", "Destination", "Mask", "NextHop", "Metric1");
-AddWmiModule(27, "27. СЕТЕВЫЕ ПРОТОКОЛЫ", "Win32_NetworkProtocol", 30, @"root\cimv2", "Name", "Description", "ConnectionlessService");
-AddWmiModule(28, "28. ОБЩИЕ ПАПКИ (SHARES)", "Win32_Share", 30, @"root\cimv2", "Name", "Path", "Description");
-AddWmiModule(29, "29. ЗВУКОВЫЕ УСТРОЙСТВА", "Win32_SoundDevice", 20, @"root\cimv2", "Name", "Manufacturer", "Status");
-AddWmiModule(30, "30. МОНИТОРЫ И ЭКРАНЫ", "Win32_DesktopMonitor", 20, @"root\cimv2", "Name", "MonitorManufacturer", "ScreenWidth", "ScreenHeight");
-AddWmiModule(31, "31. КЛАВИАТУРЫ", "Win32_Keyboard", 20, @"root\cimv2", "Name", "Description", "NumberOfFunctionKeys");
-AddWmiModule(32, "32. МЫШИ И УКАЗАТЕЛИ", "Win32_PointingDevice", 20, @"root\cimv2", "Name", "Manufacturer", "NumberOfButtons");
-AddWmiModule(33, "33. USB-КОНТРОЛЛЕРЫ", "Win32_USBController", 30, @"root\cimv2", "Name", "Manufacturer", "Status");
-AddWmiModule(34, "34. USB-ХАБЫ", "Win32_USBHub", 30, @"root\cimv2", "Name", "DeviceID", "Status");
-AddWmiModule(35, "35. PNP-УСТРОЙСТВА (ТОП-60)", "Win32_PnPEntity", 60, @"root\cimv2", "Name", "Manufacturer", "ClassGuid", "Status");
-AddWmiModule(36, "36. СЛОТЫ РАСШИРЕНИЯ", "Win32_SystemSlot", 30, @"root\cimv2", "SlotDesignation", "CurrentUsage", "Status");
-AddWmiModule(37, "37. ПОРТЫ ПЛАТЫ", "Win32_PortConnector", 40, @"root\cimv2", "InternalReferenceDesignator", "ExternalReferenceDesignator");
-AddWmiModule(38, "38. БАТАРЕЯ / ПИТАНИЕ", "Win32_Battery", 10, @"root\cimv2", "Name", "EstimatedChargeRemaining", "BatteryStatus");
-AddWmiModule(39, "39. ПЛАНЫ ЭЛЕКТРОПИТАНИЯ", "Win32_PowerPlan", 20, @"root\cimv2\power", "ElementName", "IsActive");
-AddWmiModule(40, "40. СИСТЕМНЫЕ СЛУЖБЫ (ТОП-60)", "Win32_Service", 60, @"root\cimv2", "Name", "DisplayName", "State", "StartMode");
-AddWmiModule(41, "41. ДРАЙВЕРЫ ЯДРА (ТОП-60)", "Win32_SystemDriver", 60, @"root\cimv2", "Name", "DisplayName", "State", "PathName");
-modules.Add(new TabModule
-{
-Index = 42,
-Title = "42. ПРОЦЕССЫ ПО ПАМЯТИ",
-DataLoader = () =>
+AddWmiModule(26, "26. ТАБЛИЦА МАРШРУТОВ", "Win32_IP4RouteTable", 40, @"root\cimv2", "Destination,Mask,NextHop,Metric1");
+AddWmiModule(27, "27. СЕТЕВЫЕ ПРОТОКОЛЫ", "Win32_NetworkProtocol", 30, @"root\cimv2", "Name,Description,ConnectionlessService");
+AddWmiModule(28, "28. ОБЩИЕ ПАПКИ (SHARES)", "Win32_Share", 30, @"root\cimv2", "Name,Path,Description");
+AddWmiModule(29, "29. ЗВУКОВЫЕ УСТРОЙСТВА", "Win32_SoundDevice", 20, @"root\cimv2", "Name,Manufacturer,Status");
+AddWmiModule(30, "30. МОНИТОРЫ И ЭКРАНЫ", "Win32_DesktopMonitor", 20, @"root\cimv2", "Name,MonitorManufacturer,ScreenWidth,ScreenHeight");
+AddWmiModule(31, "31. КЛАВИАТУРЫ", "Win32_Keyboard", 20, @"root\cimv2", "Name,Description,NumberOfFunctionKeys");
+AddWmiModule(32, "32. МЫШИ И УКАЗАТЕЛИ", "Win32_PointingDevice", 20, @"root\cimv2", "Name,Manufacturer,NumberOfButtons");
+AddWmiModule(33, "33. USB-КОНТРОЛЛЕРЫ", "Win32_USBController", 30, @"root\cimv2", "Name,Manufacturer,Status");
+AddWmiModule(34, "34. USB-ХАБЫ", "Win32_USBHub", 30, @"root\cimv2", "Name,DeviceID,Status");
+AddWmiModule(35, "35. PNP-УСТРОЙСТВА (ТОП-60)", "Win32_PnPEntity", 60, @"root\cimv2", "Name,Manufacturer,ClassGuid,Status");
+AddWmiModule(36, "36. СЛОТЫ РАСШИРЕНИЯ", "Win32_SystemSlot", 30, @"root\cimv2", "SlotDesignation,CurrentUsage,Status");
+AddWmiModule(37, "37. ПОРТЫ ПЛАТЫ", "Win32_PortConnector", 40, @"root\cimv2", "InternalReferenceDesignator,ExternalReferenceDesignator");
+AddWmiModule(38, "38. БАТАРЕЯ / ПИТАНИЕ", "Win32_Battery", 10, @"root\cimv2", "Name,EstimatedChargeRemaining,BatteryStatus");
+AddWmiModule(39, "39. ПЛАНЫ ЭЛЕКТРОПИТАНИЯ", "Win32_PowerPlan", 20, @"root\cimv2\power", "ElementName,IsActive");
+AddWmiModule(40, "40. СИСТЕМНЫЕ СЛУЖБЫ (ТОП-60)", "Win32_Service", 60, @"root\cimv2", "Name,DisplayName,State,StartMode");
+AddWmiModule(41, "41. ДРАЙВЕРЫ ЯДРА (ТОП-60)", "Win32_SystemDriver", 60, @"root\cimv2", "Name,DisplayName,State,PathName");
+AddCustomModule(42, "42. ПРОЦЕССЫ ПО ПАМЯТИ", () =>
 {
 var sb = new StringBuilder();
 var procs = Process.GetProcesses()
@@ -510,13 +476,8 @@ try { sb.AppendLine($"{p.ProcessName,-30} | PID: {p.Id,-6} | ОЗУ: {Math.Round
 catch { }
 }
 return sb.ToString();
-}
 });
-modules.Add(new TabModule
-{
-Index = 43,
-Title = "43. ПРОЦЕССЫ ПО ПОТОКАМ",
-DataLoader = () =>
+AddCustomModule(43, "43. ПРОЦЕССЫ ПО ПОТОКАМ", () =>
 {
 var sb = new StringBuilder();
 var procs = Process.GetProcesses()
@@ -528,19 +489,14 @@ try { sb.AppendLine($"{p.ProcessName,-30} | PID: {p.Id,-6} | Потоков: {p.
 catch { }
 }
 return sb.ToString();
-}
 });
-AddWmiModule(44, "44. КОДЕКИ АУДИО/ВИДЕО", "Win32_CodecFile", 40, @"root\cimv2", "Name", "Description", "Version");
-AddWmiModule(45, "45. ФАЙЛ ПОДКАЧКИ (PAGEFILE)", "Win32_PageFileUsage", 10, @"root\cimv2", "Name", "AllocatedBaseSize", "CurrentUsage", "PeakUsage");
-AddWmiModule(46, "46. ОБНОВЛЕНИЯ WINDOWS (KB)", "Win32_QuickFixEngineering", 50, @"root\cimv2", "HotFixID", "Description", "InstalledOn");
-AddWmiModule(47, "47. ЧАСОВОЙ ПОЯС", "Win32_TimeZone", 10, @"root\cimv2", "Caption", "StandardName", "Bias");
-AddWmiModule(48, "48. ПРИНТЕРЫ", "Win32_Printer", 20, @"root\cimv2", "Name", "DriverName", "PortName", "Default");
-AddWmiModule(49, "49. КОРПУС СИСТЕМНОГО БЛОКА", "Win32_SystemEnclosure", 10, @"root\cimv2", "Manufacturer", "ChassisTypes", "SerialNumber");
-modules.Add(new TabModule
-{
-Index = 50,
-Title = "50. О ПРОГРАММЕ И .NET",
-DataLoader = () =>
+AddWmiModule(44, "44. КОДЕКИ АУДИО/ВИДЕО", "Win32_CodecFile", 40, @"root\cimv2", "Name,Description,Version");
+AddWmiModule(45, "45. ФАЙЛ ПОДКАЧКИ (PAGEFILE)", "Win32_PageFileUsage", 10, @"root\cimv2", "Name,AllocatedBaseSize,CurrentUsage,PeakUsage");
+AddWmiModule(46, "46. ОБНОВЛЕНИЯ WINDOWS (KB)", "Win32_QuickFixEngineering", 50, @"root\cimv2", "HotFixID,Description,InstalledOn");
+AddWmiModule(47, "47. ЧАСОВОЙ ПОЯС", "Win32_TimeZone", 10, @"root\cimv2", "Caption,StandardName,Bias");
+AddWmiModule(48, "48. ПРИНТЕРЫ", "Win32_Printer", 20, @"root\cimv2", "Name,DriverName,PortName,Default");
+AddWmiModule(49, "49. КОРПУС СИСТЕМНОГО БЛОКА", "Win32_SystemEnclosure", 10, @"root\cimv2", "Manufacturer,ChassisTypes,SerialNumber");
+AddCustomModule(50, "50. О ПРОГРАММЕ И .NET", () =>
 {
 var sb = new StringBuilder();
 sb.AppendLine("=== SYSTEM DIAGNOSTIC SUITE [MONO EDITION] ===");
@@ -550,35 +506,39 @@ sb.AppendLine($"Путь запуска: {AppContext.BaseDirectory}");
 sb.AppendLine($"База данных SQLite: {dbPath}");
 sb.AppendLine($"Всего модулей диагностики: {modules.Count}");
 return sb.ToString();
-}
 });
 }
-private void AddWmiModule(int idx, string title, string wmiClass, int limit, string scope, params string[] props)
+private void AddCustomModule(int idx, string title, Func loader)
 {
-modules.Add(new TabModule
+var mod = new TabModule();
+mod.Index = idx;
+mod.Title = title;
+mod.DataLoader = loader;
+modules.Add(mod);
+}
+private void AddWmiModule(int idx, string title, string wmiClass, int limit, string scope, string propsCsv)
 {
-Index = idx,
-Title = title,
-DataLoader = () =>
+AddCustomModule(idx, title, () =>
 {
 var sb = new StringBuilder();
 try
 {
-using var searcher = new ManagementObjectSearcher(scope, $"SELECT {string.Join(",", props)} FROM {wmiClass}");
+var propList = propsCsv.Split(',');
+using var searcher = new ManagementObjectSearcher(scope, $"SELECT {propsCsv} FROM {wmiClass}");
 int count = 0;
 foreach (var obj in searcher.Get())
 {
 if (++count > limit) break;
 sb.AppendLine($"--- Элемент #{count} ---");
-foreach (var p in props)
+foreach (var p in propList)
 {
 try
 {
 var val = obj[p];
-if (val is Array arr)
+if (val is System.Collections.IEnumerable enumerable && val is not string)
 {
 var items = new List();
-foreach (var item in arr) items.Add(item?.ToString() ?? "");
+foreach (var item in enumerable) items.Add(item?.ToString() ?? "");
 sb.AppendLine($"  {p}: {string.Join(", ", items)}");
 }
 else if (val != null)
@@ -597,28 +557,29 @@ catch (Exception ex)
 sb.AppendLine($"Не удалось опросить {wmiClass}: {ex.Message}");
 }
 return sb.ToString();
-}
 });
 }
 private Label CreateLabel(string text, int x, int y, Control parent)
 {
-var lbl = new Label { Text = text, Location = new Point(x, y), Size = new Size(575, 22), ForeColor = Color.White };
+var lbl = new Label();
+lbl.Text = text;
+lbl.Location = new Point(x, y);
+lbl.Size = new Size(575, 22);
+lbl.ForeColor = Color.White;
 parent.Controls.Add(lbl);
 return lbl;
 }
 private Button CreateMonoButton(string text, int x, int y, int w, int h)
 {
-var btn = new Button
-{
-Text = text,
-Location = new Point(x, y),
-Size = new Size(w, h),
-FlatStyle = FlatStyle.Flat,
-BackColor = Color.White,
-ForeColor = Color.Black,
-Font = new Font("Consolas", 9f, FontStyle.Bold),
-Cursor = Cursors.Hand
-};
+var btn = new Button();
+btn.Text = text;
+btn.Location = new Point(x, y);
+btn.Size = new Size(w, h);
+btn.FlatStyle = FlatStyle.Flat;
+btn.BackColor = Color.White;
+btn.ForeColor = Color.Black;
+btn.Font = new Font("Consolas", 9f, FontStyle.Bold);
+btn.Cursor = Cursors.Hand;
 btn.FlatAppearance.BorderColor = Color.White;
 btn.FlatAppearance.BorderSize = 1;
 btn.MouseEnter += (s, e) => { btn.BackColor = Color.Black; btn.ForeColor = Color.White; };
